@@ -3,48 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <title>Panel de Control - Administrador</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
-    <header>
-        <h1>Gestión de Mi Negocio</h1>
-        <button onclick="cerrarSesion()">Cerrar Sesión</button> 
-       
-    </header>
+    <div class="container" style="max-width: 900px;">
+        <h2>Panel de Administración - Inventario</h2>
+        
+        <form id="productoForm" class="card">
+            <h3>Agregar Nuevo Artículo</h3>
+            <input type="text" id="nombreProd" placeholder="Nombre del Producto" required>
+            <input type="number" id="precioProd" placeholder="Precio ($)" required>
+            <input type="number" id="stockProd" placeholder="Cantidad en Stock" required>
+            <button type="submit">Agregar al Inventario</button>
+        </form>
 
-    <main class="admin-container">
-        <section class="card">
-            <h3>Nuevo Producto</h3>
-            <form id="productoForm">
-                <input type="text" id="nombreProd" placeholder="Nombre" required>
-                <input type="number" id="precioProd" placeholder="Precio" required>
-                <input type="number" id="stockProd" placeholder="Cantidad" required>
-                <button type="submit">Agregar al Inventario</button>
-            </form>
-        </section>
+        <hr>
 
-        <section>
-            <th>Código QR</th>
-        </section>
+        <h3>Productos en Existencia</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Código QR</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tablaProductos">
+                </tbody>
+        </table>
 
-        <section class="card">
-            <h3>Inventario Actual</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Producto</th>
-                        <th>Precio</th>
-                        <th>Stock</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <tbody id="tablaProductos">
-                    </tbody>
-            </table>
-        </section>
-    </main>
+        <div id="resumenCaja" style="margin-top: 20px; font-weight: bold;"></div>
+        
+        <button onclick="location.href='login.html'" style="background: #374151; margin-top: 30px;">Cerrar Sesión</button>
+    </div>
 
-    <script src="admin.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>

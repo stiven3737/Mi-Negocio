@@ -87,3 +87,65 @@ a {
 a:hover {
     text-decoration: underline;
 }
+
+/* ==========================================
+   ESTILOS MODERNOS PARA LA TABLA DE INVENTARIO
+   ========================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse; /* Quita el doble borde feo */
+    margin-top: 20px;
+    margin-bottom: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    overflow: hidden; /* Redondea las esquinas de la tabla */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Estilo para los títulos de la tabla (Cabecera) */
+th {
+    background-color: var(--primary); /* Usa el azul índigo de tus botones */
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 15px;
+    font-size: 14px;
+    text-transform: uppercase; /* Letras en mayúscula sutil */
+}
+
+/* Estilo para las celdas donde van los datos */
+td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #e5e7eb; /* Línea delgada gris entre productos */
+    color: var(--dark);
+    font-size: 15px;
+    vertical-align: middle;
+}
+
+/* Efecto cebra: filas intercaladas con un gris muy suave */
+tr:nth-child(even) {
+    background-color: #f9fafb;
+}
+
+/* Efecto iluminado cuando pasas el mouse por encima de un producto */
+tr:hover {
+    background-color: #f3f4f6;
+    transition: background-color 0.2s ease;
+}
+
+/* Ajustes específicos para los botones de la tabla (Editar/Eliminar) */
+td button {
+    width: auto; /* Que no ocupen todo el ancho de la celda */
+    padding: 6px 12px;
+    font-size: 13px;
+    margin: 2px;
+    display: inline-block;
+}
+
+/* Estilo para el contenedor del código QR dentro de la tabla */
+td div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

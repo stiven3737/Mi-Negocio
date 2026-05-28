@@ -2,19 +2,38 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Mi Perfil - Cliente</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Vinculamos la hoja de estilos personalizada -->
     <link rel="stylesheet" href="css/style.css">
+    <title>Mi Perfil - Cliente</title>
 </head>
 <body>
-    <div class="container" style="max-width: 900px;">
-        <h2>Vitrina de Productos</h2>
-        <div id="vitrina" class="grid-productos">
-            </div>
+    <!-- Barra de navegación del Cliente (con enlaces opcionales si es Administrador) -->
+    <nav>
+        <ul>
+            <li id="navAdminProd" style="display: none;"><a href="admin.html">Gestionar Productos</a></li>
+            <li id="navAdminUser" style="display: none;"><a href="home.html">Gestionar Usuarios</a></li>
+            <li><a href="perfil-cliente.html" style="color: white; border-bottom: 2px solid white; padding-bottom: 3px;">Tienda (Cliente)</a></li>
+            <li><button id="logout" style="width: auto; padding: 5px 15px; font-size: 15px; margin: 0; display: inline-block;">Cerrar Sesión</button></li>
+        </ul>
+    </nav>
 
-        <hr style="margin: 30px 0;">
+    <div class="container" style="max-width: 900px;">
+        <!-- Mensaje de bienvenida personalizado -->
+        <h2 id="bienvenidaCliente">Vitrina de Productos</h2>
+        
+        <!-- Cuadrícula para mostrar los artículos a la venta -->
+        <div id="vitrina" class="grid-productos">
+            <!-- Los productos se inyectarán de forma dinámica aquí con JS -->
+        </div>
+
+        <hr style="margin: 30px 0; border: 2px solid rgb(7, 0, 105);">
 
         <h2>Mis Solicitudes de Compra</h2>
-        <table>
+        
+        <!-- Tabla con las compras solicitadas -->
+        <table class="table">
             <thead>
                 <tr>
                     <th>Producto</th>
@@ -23,22 +42,28 @@
                 </tr>
             </thead>
             <tbody id="tablaPedidos">
-                </tbody>
+                <!-- Se rellena dinámicamente con JS -->
+            </tbody>
         </table>
 
-        <button onclick="finalizarVenta()" style="background: linear-gradient(to right, #10b981, #059669); margin-top: 20px;">
-            🛒 Pagar y Generar Ticket
+        <!-- Botón para finalizar la compra -->
+        <button id="btnPagar" style="background: linear-gradient(to right, #10b981, #059669); margin-top: 20px; width: 100%; max-width: 400px;">
+            🛒 Finalizar Compra
         </button>
 
-        <div id="seccionTicket" style="display: none; border: 2px dashed #000; padding: 20px; margin-top: 30px; background: #fff; font-family: monospace;">
-            <h3 style="text-align: center;">======= SUPERMERCADO CESDE =======</h3>
+        <!-- Sección de Resumen de la Compra en Pantalla -->
+        <div id="seccionTicket" style="display: none;">
+            <h3 style="text-align: center; margin-top: 0;">=== RESUMEN DE COMPRA ===</h3>
+            <p style="text-align: center; font-size: 12px; margin-bottom: 15px;">Fecha: <span id="ticketFecha"></span></p>
             <div id="contenidoTicket"></div>
-            <button onclick="window.print()" style="background: #4b5563; width: auto; margin: 10px auto; display: block;">🖨️ Imprimir Factura</button>
+            <!-- Botón simple para ocultar el resumen de compra -->
+            <button onclick="document.getElementById('seccionTicket').style.display='none'" style="background: #4b5563; width: auto; margin: 15px auto 0; display: block; padding: 8px 15px;">Aceptar</button>
         </div>
 
-        <button onclick="location.href='login.html'" style="background: #374151; margin-top: 30px;">Cerrar Sesión</button>
     </div>
 
+    <!-- Scripts de la tienda -->
     <script src="js/cliente.js"></script>
+    <script src="js/logout.js"></script>
 </body>
 </html>

@@ -2,26 +2,47 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Control - Administrador</title>
+    <!-- Vinculamos la hoja de estilos personalizada -->
     <link rel="stylesheet" href="css/style.css">
+    <!-- Cargamos la librería para generar códigos QR -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
+    <!-- Barra de navegación del Administrador -->
+    <nav>
+        <ul>
+            <li><a href="admin.html" style="color: white; border-bottom: 2px solid white; padding-bottom: 3px;">Gestionar Productos</a></li>
+            <li><a href="home.html">Gestionar Usuarios</a></li>
+            <li><a href="perfil-cliente.html">Ir a la Tienda (Cliente)</a></li>
+            <li><button id="logout" style="width: auto; padding: 5px 15px; font-size: 15px; margin: 0; display: inline-block;">Cerrar Sesión</button></li>
+        </ul>
+    </nav>
+
     <div class="container" style="max-width: 900px;">
-        <h2>Panel de Administración - Inventario</h2>
+        <h2>Panel de Administración - Inventario de Productos</h2>
         
-        <form id="productoForm" class="card">
+        <!-- Formulario para agregar o editar un artículo -->
+        <form id="productoForm">
             <h3>Agregar Nuevo Artículo</h3>
-            <input type="text" id="nombreProd" placeholder="Nombre del Producto" required>
-            <input type="number" id="precioProd" placeholder="Precio ($)" required>
-            <input type="number" id="stockProd" placeholder="Cantidad en Stock" required>
-            <button type="submit">Agregar al Inventario</button>
+            <label for="nombreProd">Nombre del Producto</label>
+            <input type="text" id="nombreProd" placeholder="Ej: Arroz Diana 1kg" required>
+            
+            <label for="precioProd">Precio ($)</label>
+            <input type="number" id="precioProd" placeholder="Ej: 4500" required min="1">
+            
+            <label for="stockProd">Cantidad en Stock</label>
+            <input type="number" id="stockProd" placeholder="Ej: 50" required min="0">
+            
+            <button type="submit" id="btnGuardarProd">Agregar al Inventario</button>
         </form>
 
         <hr>
 
         <h3>Productos en Existencia</h3>
-        <table>
+        <table class="table">
             <thead>
                 <tr>
                     <th>Producto</th>
@@ -32,14 +53,17 @@
                 </tr>
             </thead>
             <tbody id="tablaProductos">
-                </tbody>
+                <!-- Se rellena dinámicamente con JS -->
+            </tbody>
         </table>
 
-        <div id="resumenCaja" style="margin-top: 20px; font-weight: bold;"></div>
+        <!-- Total de dinero en inventario -->
+        <div id="resumenCaja" style="margin-top: 20px; font-weight: bold; font-size: 1.2rem;"></div>
         
-        <button onclick="location.href='login.html'" style="background: #374151; margin-top: 30px;">Cerrar Sesión</button>
     </div>
 
+    <!-- Scripts de la tienda -->
     <script src="js/admin.js"></script>
+    <script src="js/logout.js"></script>
 </body>
 </html>

@@ -2,21 +2,32 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Vinculamos la hoja de estilos de la carpeta css -->
+    <link rel="stylesheet" href="css/style.css">
     <title>Iniciar Sesión - Mi Negocio</title>
-    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="container">
+    <div class="container-login">
         <h2>Iniciar Sesión</h2>
+        
+        <!-- Formulario de Inicio de Sesión -->
         <form id="loginForm">
-            <input type="email" id="loginEmail" placeholder="Tu correo" required>
-            <input type="password" id="loginPassword" placeholder="Tu contraseña" required>
+            <label for="email">Correo Electrónico</label>
+            <input type="email" id="email" placeholder="ejemplo@correo.com" required autofocus>
             
-            <button type="submit">Entrar</button>
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+            
+            <button type="submit">Ingresar</button>
         </form>
+        
         <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+        <p><a href="index.html">Volver al Inicio</a></p>
     </div>
 
-    <script src="login.js"></script>
+    <!-- Vinculamos el javascript del login de la carpeta js -->
+    <script src="js/login.js"></script>
 </body>
 </html>

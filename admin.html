@@ -5,13 +5,10 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel de Control - Administrador</title>
-    <!-- Vinculamos la hoja de estilos personalizada -->
     <link rel="stylesheet" href="css/style.css">
-    <!-- Cargamos la librería para generar códigos QR -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </head>
 <body>
-    <!-- Barra de navegación del Administrador -->
     <nav>
         <ul>
             <li><a href="admin.html" style="color: white; border-bottom: 2px solid white; padding-bottom: 3px;">Gestionar Productos</a></li>
@@ -24,7 +21,6 @@
     <div class="container" style="max-width: 900px;">
         <h2>Panel de Administración - Inventario de Productos</h2>
         
-        <!-- Formulario para agregar o editar un artículo -->
         <form id="productoForm">
             <h3>Agregar Nuevo Artículo</h3>
             <label for="nombreProd">Nombre del Producto</label>
@@ -57,12 +53,10 @@
             </tbody>
         </table>
 
-        <!-- Total de dinero en inventario -->
         <div id="resumenCaja" style="margin-top: 20px; font-weight: bold; font-size: 1.2rem;"></div>
         
     </div>
 
-    <!-- Scripts de la tienda -->
     <script src="js/admin.js"></script>
     <script src="js/logout.js"></script>
 </body>

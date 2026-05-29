@@ -1,91 +1,71 @@
-// ==========================================================
-// SCRIPT DE GESTIÓN DE PRODUCTOS (CRUD) - EXPLICACIÓN COLOQUIAL
-// Hecho al estilo de las clases del Profe Alexander Villa
-// ==========================================================
-
-// 1. CAPTURA DE LOS ELEMENTOS QUE USAREMOS DEL HTML
+// Elementos del DOM
 const productoForm = document.getElementById('productoForm');
 const tablaProductos = document.getElementById('tablaProductos');
 
-// Bandera global para saber si estamos editando un producto o creando uno nuevo
 let editandoID = null;
 
-// 2. LEER: Apenas cargue la página, mostramos los productos que ya están en el inventario
+// Inicializar vista al cargar la pagina
 document.addEventListener('DOMContentLoaded', () => {
     mostrarProductos();
 });
 
-// 3. FUNCIÓN PRINCIPAL: CONTROLAR EL FORMULARIO (CREAR O EDITAR)
+// Formulario de agregar o editar producto
 productoForm.addEventListener('submit', function(event) {
-    event.preventDefault(); // Detenemos el envío automático del formulario
+    event.preventDefault();
 
-    // Capturamos los datos de los inputs del formulario
     const nombre = document.getElementById('nombreProd').value.trim();
     const precio = parseFloat(document.getElementById('precioProd').value);
     const stock = parseInt(document.getElementById('stockProd').value);
 
-    // Jalamos la lista de productos de la "caja fuerte" (LocalStorage) o creamos una vacía si no hay nada
     let productos = JSON.parse(localStorage.getItem('productos')) || [];
 
-    // Validamos que los datos sean lógicos
     if (precio <= 0 || stock < 0) {
         alert("Por favor ingresa valores válidos (precio mayor a 0 y stock mayor o igual a 0).");
         return;
     }
 
     if (editandoID) {
-        // --- MODO EDICIÓN (UPDATE) ---
-        // Si la bandera tiene un ID, buscamos el producto y actualizamos sus datos
+        // Actualizar producto existente
         productos = productos.map(p => {
             if (p.id === editandoID) {
-                // Retornamos el mismo producto pero con la información modificada
                 return { ...p, nombre: nombre, precio: precio, stock: stock };
             }
-            return p; // Los demás productos se quedan igualitos
+            return p;
         });
         
-        editandoID = null; // Apagamos la bandera para la próxima
-        // Cambiamos el texto del botón de vuelta al original
+        editandoID = null;
         document.getElementById('btnGuardarProd').innerText = "Agregar al Inventario";
     } else {
-        // --- MODO CREACIÓN (CREATE) ---
-        // Si la bandera está vacía, creamos un producto nuevo con ID único usando Date.now()
+        // Crear nuevo producto
         const nuevoProducto = { 
             id: Date.now(), 
             nombre: nombre, 
             precio: precio, 
             stock: stock 
         };
-        productos.push(nuevoProducto); // Lo agregamos al arreglo
+        productos.push(nuevoProducto);
     }
 
-    // Guardamos la lista actualizada de productos en LocalStorage
     localStorage.setItem('productos', JSON.stringify(productos));
-
-    // Limpiamos el formulario y refrescamos la tabla en pantalla
     productoForm.reset();
     mostrarProductos();
     alert("¡Inventario actualizado con éxito!");
 });
 
-// 4. FUNCIÓN PARA MOSTRAR LOS PRODUCTOS EN LA TABLA (LEER - READ)
+// Listar productos en la tabla
 function mostrarProductos() {
     const productos = JSON.parse(localStorage.getItem('productos')) || [];
-    
-    // Limpiamos la tabla para que al refrescar no se nos dupliquen las filas
     tablaProductos.innerHTML = "";
 
-    // Dibujamos cada producto en una fila de la tabla
     productos.forEach((prod) => {
         const fila = document.createElement('tr');
-        const qrId = `qr-${prod.id}`; // ID único para el contenedor del código QR de cada producto
+        const qrId = `qr-${prod.id}`;
 
         fila.innerHTML = `
             <td><strong>${prod.nombre}</strong></td>
             <td>$${prod.precio.toLocaleString()} COP</td>
             <td>${prod.stock} unidades</td>
             <td>
-                <!-- Aquí se generará el código QR dinámicamente -->
                 <div id="${qrId}"></div>
             </td>
             <td>
@@ -95,8 +75,7 @@ function mostrarProductos() {
         `;
         tablaProductos.appendChild(fila);
 
-        // Generamos el código QR automáticamente usando la librería QRCode.js
-        // Encripta el nombre del producto y su precio para poder escanearlo
+        // Generar codigo QR del producto
         new QRCode(document.getElementById(qrId), {
             text: `Producto: ${prod.nombre}\nPrecio: $${prod.precio} COP\nID: ${prod.id}`,
             width: 60,
@@ -104,8 +83,7 @@ function mostrarProductos() {
         });
     });
 
-    // --- CALCULAR EL VALOR TOTAL DEL INVENTARIO ---
-    // Multiplicamos el precio por la cantidad de cada producto y los sumamos
+    // Calcular el valor total del inventario
     const totalDinero = productos.reduce((sum, p) => sum + (p.precio * p.stock), 0);
     const resumen = document.getElementById('resumenCaja');
     
@@ -114,35 +92,30 @@ function mostrarProductos() {
     }
 }
 
-// 5. FUNCIÓN PARA PREPARAR LA EDICIÓN (Subir los datos de la fila al formulario)
+// Cargar producto en el formulario para editar
 function prepararEdicion(id) {
     const productos = JSON.parse(localStorage.getItem('productos')) || [];
-    // Buscamos el producto por su ID
     const prod = productos.find(p => p.id === id);
 
     if (prod) {
-        // Llenamos los inputs con los datos del producto seleccionado
         document.getElementById('nombreProd').value = prod.nombre;
         document.getElementById('precioProd').value = prod.precio;
         document.getElementById('stockProd').value = prod.stock;
 
-        editandoID = id; // Encendemos la bandera con el ID del producto que vamos a editar
-        document.getElementById('btnGuardarProd').innerText = "Guardar Cambios"; // Cambiamos el texto del botón
-        window.scrollTo({ top: 0, behavior: 'smooth' }); // Subimos la pantalla con suavidad para ver el formulario
+        editandoID = id;
+        document.getElementById('btnGuardarProd').innerText = "Guardar Cambios";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 }
 
-// 6. FUNCIÓN PARA ELIMINAR UN PRODUCTO (BORRAR - DELETE)
+// Eliminar producto del inventario
 function eliminarProducto(id) {
     const confirmar = confirm("¿Estás seguro de que deseas eliminar este producto del inventario?");
     
     if (confirmar) {
         let productos = JSON.parse(localStorage.getItem('productos')) || [];
-        
-        // Filtramos: dejamos todos los productos excepto el que queremos borrar
         productos = productos.filter(p => p.id !== id);
         
-        // Guardamos los cambios en LocalStorage y volvemos a dibujar la tabla
         localStorage.setItem('productos', JSON.stringify(productos));
         mostrarProductos();
         alert("Producto eliminado del inventario.");
